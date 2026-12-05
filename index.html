@@ -7,98 +7,121 @@
 <meta name="description" content="Canvaなどで書き出した画像・動画をInstagramに投稿する前に、AIコンテンツラベルが付くかどうかをファイルに埋め込まれた記録（C2PA・IPTC）から事前にチェックする無料ツール。ファイルはブラウザの中だけで処理され、外部に送信されません。">
 <style>
   :root{
-    --bg:#f7f5f2; --card:#ffffff; --ink:#26241f; --sub:#6f6a5e;
-    --line:#e5e0d5; --accent:#e4572e; --ok:#1e7d4f; --okbg:#e6f4ec;
-    --ng:#b3261e; --ngbg:#fdecea; --warn:#8a6d00; --warnbg:#fff6d6;
+    --ink:#1c2430; --sub:#5b6572; --bg:#eef1f5; --panel:#ffffff;
+    --line:#d7dde5; --brand:#4338ca; --brand2:#6d28d9;
+    --ok:#0f766e; --okbg:#e6f5f2; --ng:#c2264f; --ngbg:#fdeef2;
+    --warn:#a16207; --warnbg:#fef6da;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
-    background:var(--bg); color:var(--ink); line-height:1.7; padding:24px 16px 64px;}
-  .wrap{max-width:760px; margin:0 auto;}
-  header{text-align:center; margin-bottom:24px;}
-  header h1{font-size:26px; line-height:1.4; margin-bottom:8px;}
-  header p{color:var(--sub); font-size:14px;}
-  .privacy{display:inline-block; margin-top:10px; background:var(--okbg); color:var(--ok);
-    font-size:12.5px; font-weight:700; padding:4px 12px; border-radius:999px;}
-  .drop{background:var(--card); border:2px dashed #c9c2b2; border-radius:16px;
-    padding:40px 20px; text-align:center; cursor:pointer; transition:.15s;}
-  .drop:hover,.drop.over{border-color:var(--accent); background:#fff8f4;}
-  .drop .big{font-size:17px; font-weight:700; margin-bottom:6px;}
+    background:var(--bg); color:var(--ink); line-height:1.75;}
+  .masthead{background:linear-gradient(120deg,#191d4d 0%,#4338ca 60%,#6d28d9 100%); color:#fff;
+    padding:34px 20px 30px;}
+  .masthead-in{max-width:880px; margin:0 auto;}
+  .kicker{font-size:12px; letter-spacing:.22em; font-weight:700; opacity:.75; text-transform:uppercase;}
+  .masthead h1{font-size:27px; line-height:1.45; margin:8px 0 10px; font-weight:800;}
+  .masthead p{font-size:14px; opacity:.92; max-width:640px;}
+  .privacy{margin-top:14px; display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    font-size:12.5px; font-weight:700; padding:5px 14px; border-radius:6px;}
+  .privacy::before{content:""; width:8px; height:8px; border-radius:50%; background:#34d399;}
+  main{max-width:880px; margin:0 auto; padding:26px 20px 60px;}
+  .step{display:flex; align-items:center; gap:10px; margin:26px 0 12px;}
+  .step:first-child{margin-top:0;}
+  .step .num{background:var(--brand); color:#fff; font-weight:800; font-size:13px;
+    width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;}
+  .step h2{font-size:17px; font-weight:800;}
+  .drop{background:var(--panel); border:2px solid var(--brand); border-radius:10px;
+    padding:34px 20px; text-align:center; cursor:pointer; transition:.15s;
+    box-shadow:0 2px 10px rgba(28,36,48,.06);}
+  .drop:hover,.drop.over{background:#eef2ff; border-style:dashed;}
+  .drop .big{font-size:17px; font-weight:800; margin-bottom:6px;}
+  .drop .big .arrow{color:var(--brand);}
   .drop .small{font-size:13px; color:var(--sub);}
   .drop input{display:none;}
-  .note{margin-top:14px; background:var(--warnbg); color:var(--warn); border-radius:10px;
-    padding:10px 14px; font-size:13px;}
-  .results-head{display:flex; justify-content:space-between; align-items:center; margin:28px 0 12px;}
-  .results-head h2{font-size:18px;}
-  .clear-btn{background:none; border:1px solid var(--line); background:var(--card);
-    border-radius:8px; padding:6px 14px; font-size:13px; cursor:pointer; color:var(--sub);}
-  .clear-btn:hover{color:var(--ink); border-color:#c9c2b2;}
-  .result{background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px; margin-bottom:12px;}
-  .result .fname{font-weight:700; word-break:break-all; margin-bottom:2px;}
-  .result .fmeta{font-size:12.5px; color:var(--sub); margin-bottom:10px;}
-  .badge{display:inline-block; font-weight:800; font-size:14px; padding:5px 14px; border-radius:999px; margin-bottom:10px;}
+  .note{margin-top:12px; border-left:4px solid var(--warn); background:var(--warnbg);
+    color:#713f12; padding:10px 14px; font-size:13px; border-radius:0 8px 8px 0;}
+  .results-head{display:flex; justify-content:space-between; align-items:center;}
+  .clear-btn{border:1px solid var(--line); background:var(--panel);
+    border-radius:6px; padding:6px 14px; font-size:13px; cursor:pointer; color:var(--sub);}
+  .clear-btn:hover{color:var(--ink); border-color:#aeb8c4;}
+  .result{background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--line);
+    border-radius:8px; padding:14px 18px; margin-top:12px;}
+  .result.ng{border-left-color:var(--ng);}
+  .result.ok{border-left-color:var(--ok);}
+  .result.warn{border-left-color:var(--warn);}
+  .result .row1{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+  .result .fname{font-weight:700; word-break:break-all;}
+  .result .fmeta{font-size:12.5px; color:var(--sub);}
+  .badge{flex:none; font-weight:800; font-size:13px; padding:4px 12px; border-radius:6px;}
   .badge.ng{background:var(--ngbg); color:var(--ng);}
   .badge.ok{background:var(--okbg); color:var(--ok);}
   .badge.warn{background:var(--warnbg); color:var(--warn);}
-  .result .msg{font-size:14px; margin-bottom:8px;}
-  .result dl{font-size:13px; color:var(--sub);}
+  .result .msg{font-size:14px; margin-top:8px;}
+  .result dl{font-size:13px; color:var(--sub); margin-top:6px;}
   .result dt{float:left; clear:left; width:11em; font-weight:700;}
   .result dd{margin-left:11em; word-break:break-all;}
   .result dl::after{content:""; display:block; clear:both;}
-  .empty{color:var(--sub); font-size:14px; text-align:center; padding:12px;}
-  section.table-box{margin-top:36px; background:var(--card); border:1px solid var(--line);
-    border-radius:14px; padding:20px;}
-  section.table-box h2{font-size:17px; margin-bottom:12px;}
+  .empty{color:var(--sub); font-size:14px; padding:10px 2px;}
+  section.table-box{margin-top:14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; overflow:hidden;}
+  section.table-box .tbl-head{background:#232946; color:#fff; padding:12px 18px; font-weight:800; font-size:15px;}
   table{width:100%; border-collapse:collapse; font-size:13.5px;}
-  th,td{border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top;}
-  th{color:var(--sub); font-weight:700;}
+  th,td{padding:10px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);}
+  th{color:var(--sub); font-weight:700; background:#f4f6f9;}
+  tbody tr:nth-child(even){background:#f8fafc;}
   tr:last-child td{border-bottom:none;}
-  .tag{display:inline-block; font-size:12px; font-weight:800; padding:2px 10px; border-radius:999px;}
+  .tag{display:inline-block; font-size:12px; font-weight:800; padding:2px 10px; border-radius:4px; white-space:nowrap;}
   .tag.ng{background:var(--ngbg); color:var(--ng);}
   .tag.ok{background:var(--okbg); color:var(--ok);}
-  .caveat{margin-top:20px; font-size:12.5px; color:var(--sub);}
-  footer{margin-top:40px; text-align:center; font-size:12.5px; color:var(--sub);}
+  .caveat{padding:12px 18px 16px; font-size:12.5px; color:var(--sub);}
+  footer{background:#191d4d; color:#c7cbe8; text-align:center; font-size:12.5px; padding:18px 16px;}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>投稿前に「AIコンテンツ」ラベルが付くかチェック</h1>
-    <p>Canvaなどで書き出した画像・動画に、InstagramのAIラベルの根拠になる記録が残っていないかを事前に確認できます。</p>
-    <span class="privacy">ファイルはブラウザの中だけで読み込み、外部に送信されません</span>
-  </header>
-
-  <div class="drop" id="drop">
-    <div class="big">ここに画像・動画をドラッグ＆ドロップ</div>
-    <div class="small">PNG・JPG・WebP・MP4・MOV／複数まとめてOK（カルーセルは全枚数を入れてください）</div>
-    <div class="small" style="margin-top:8px;">クリックしてファイルを選ぶこともできます</div>
-    <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.mp4,.mov,image/png,image/jpeg,image/webp,video/mp4,video/quicktime" multiple>
+  <div class="masthead">
+    <div class="masthead-in">
+      <div class="kicker">Pre-post Check Tool</div>
+      <h1>そのファイル、投稿したら<br>「AIコンテンツ」ラベルが付く？</h1>
+      <p>Canvaなどで書き出した画像・動画の中に、InstagramのAIラベルの根拠になる記録が残っていないかを、投稿前にその場で確認できます。</p>
+      <span class="privacy">ファイルはブラウザの中だけで読み込み、外部に送信されません</span>
+    </div>
   </div>
 
-  <div class="note">書き出したファイルそのものを入れてください。チャットやLINEに貼ったもの、スクショ・画面収録したものは記録が消えるため、正しく判定できません。</div>
+  <main>
+    <div class="step"><span class="num">1</span><h2>ファイルを入れる</h2></div>
+    <div class="drop" id="drop">
+      <div class="big"><span class="arrow">▼</span> ここに画像・動画をドラッグ＆ドロップ</div>
+      <div class="small">PNG・JPG・WebP・MP4・MOV／複数まとめてOK（カルーセルは全枚数を入れてください）</div>
+      <div class="small" style="margin-top:8px;">クリックしてファイルを選ぶこともできます</div>
+      <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.mp4,.mov,image/png,image/jpeg,image/webp,video/mp4,video/quicktime" multiple>
+    </div>
+    <div class="note">書き出したファイルそのものを入れてください。チャットやLINEに貼ったもの、スクショ・画面収録したものは記録が消えるため、正しく判定できません。</div>
 
-  <div class="results-head">
-    <h2>判定結果</h2>
-    <button class="clear-btn" id="clearBtn" type="button">結果をクリア</button>
-  </div>
-  <div id="results"><p class="empty">まだファイルが入っていません。</p></div>
+    <div class="step"><span class="num">2</span><h2>判定結果を見る</h2>
+      <span style="flex:1"></span>
+      <button class="clear-btn" id="clearBtn" type="button">結果をクリア</button>
+    </div>
+    <div id="results"><p class="empty">まだファイルが入っていません。</p></div>
 
-  <section class="table-box">
-    <h2>ラベルが付く主な原因（Canva）</h2>
-    <table>
-      <tr><th>機能</th><th>AI扱い</th><th>代わりの方法</th></tr>
-      <tr><td>マジック消しゴム（文字やアイコンを消す）</td><td><span class="tag ng">付く</span></td><td>トリミングで切る／図形を重ねて隠す</td></tr>
-      <tr><td>マジック加工（描き替え）</td><td><span class="tag ng">付く</span></td><td>差し替え用の素材を用意する</td></tr>
-      <tr><td>マジック拡張（画像を広げる）</td><td><span class="tag ng">付く</span></td><td>背景色や図形で余白を埋める</td></tr>
-      <tr><td>マジック生成・AI画像生成</td><td><span class="tag ng">付く</span></td><td>撮影写真・通常素材を使う</td></tr>
-      <tr><td>トリミング・明るさ等の調整・通常のぼかし</td><td><span class="tag ok">付かない</span></td><td>そのまま使ってOK</td></tr>
-    </table>
-    <p class="caveat">判定はファイルに埋め込まれた記録（C2PA、IPTCのDigitalSourceTypeなど）をもとにしています。Instagram側の判定方法が変わった場合、結果と実際の表示が異なることがあります。</p>
-  </section>
+    <div class="step"><span class="num">3</span><h2>ラベルが付く原因を知る</h2></div>
+    <section class="table-box">
+      <div class="tbl-head">ラベルが付く主な原因（Canva）</div>
+      <table>
+        <thead><tr><th>機能</th><th>AI扱い</th><th>代わりの方法</th></tr></thead>
+        <tbody>
+          <tr><td>マジック消しゴム（文字やアイコンを消す）</td><td><span class="tag ng">付く</span></td><td>トリミングで切る／図形を重ねて隠す</td></tr>
+          <tr><td>マジック加工（描き替え）</td><td><span class="tag ng">付く</span></td><td>差し替え用の素材を用意する</td></tr>
+          <tr><td>マジック拡張（画像を広げる）</td><td><span class="tag ng">付く</span></td><td>背景色や図形で余白を埋める</td></tr>
+          <tr><td>マジック生成・AI画像生成</td><td><span class="tag ng">付く</span></td><td>撮影写真・通常素材を使う</td></tr>
+          <tr><td>トリミング・明るさ等の調整・通常のぼかし</td><td><span class="tag ok">付かない</span></td><td>そのまま使ってOK</td></tr>
+        </tbody>
+      </table>
+      <p class="caveat">判定はファイルに埋め込まれた記録（C2PA、IPTCのDigitalSourceTypeなど）をもとにしています。Instagram側の判定方法が変わった場合、結果と実際の表示が異なることがあります。</p>
+    </section>
+  </main>
 
   <footer>AIラベル事前チェッカー</footer>
-</div>
 
 <script>
 (function(){
@@ -208,10 +231,10 @@
   function render(card, f, r){
     var badgeClass = r.verdict === 'ng' ? 'ng' : (r.verdict === 'warn' ? 'warn' : 'ok');
     var badgeLabel = r.verdict === 'ng' ? 'ラベルが付く' : (r.verdict === 'warn' ? '記録あり（AI記録なし）' : '問題なし');
+    card.className = 'result ' + badgeClass;
     card.innerHTML =
-      '<div class="fname"></div>' +
-      '<div class="fmeta"></div>' +
-      '<span class="badge ' + badgeClass + '">' + badgeLabel + '</span>' +
+      '<div class="row1"><div><div class="fname"></div><div class="fmeta"></div></div>' +
+      '<span class="badge ' + badgeClass + '">' + badgeLabel + '</span></div>' +
       '<div class="msg"></div>' +
       (r.details.length ? '<dl>' + r.details.map(function(){ return '<dt></dt><dd></dd>'; }).join('') + '</dl>' : '');
     card.querySelector('.fname').textContent = f.name;
