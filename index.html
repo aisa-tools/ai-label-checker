@@ -63,6 +63,13 @@
   .result dd{margin-left:11em; word-break:break-all;}
   .result dl::after{content:""; display:block; clear:both;}
   .empty{color:var(--sub); font-size:14px; padding:10px 2px;}
+  .guide{margin-top:16px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:16px 18px;}
+  .guide h3{font-size:15px; font-weight:800; margin-bottom:10px;}
+  .guide .g-row{display:flex; gap:12px; align-items:flex-start; padding:8px 0; border-top:1px dashed var(--line);}
+  .guide .g-row:first-of-type{border-top:none;}
+  .guide .g-row p{font-size:13.5px;}
+  .guide .badge{margin-top:2px;}
   section.table-box{margin-top:14px; background:var(--panel); border:1px solid var(--line);
     border-radius:10px; overflow:hidden;}
   section.table-box .tbl-head{background:#232946; color:#fff; padding:12px 18px; font-weight:800; font-size:15px;}
@@ -103,6 +110,14 @@
       <button class="clear-btn" id="clearBtn" type="button">結果をクリア</button>
     </div>
     <div id="results"><p class="empty">まだファイルが入っていません。</p></div>
+
+    <div class="guide">
+      <h3>判定結果の見方</h3>
+      <div class="g-row"><span class="badge ng">ラベルが付く</span><p>AI機能で生成・加工した素材が含まれている記録が見つかりました。このまま投稿すると「AIコンテンツ」ラベルが表示される見込みです。</p></div>
+      <div class="g-row"><span class="badge warn">記録あり（AI記録なし）</span><p>来歴などの記録はありますが、AI生成を示す記録は見つかりませんでした。ラベルは付かない見込みです。</p></div>
+      <div class="g-row"><span class="badge ok">問題なし</span><p>AIの記録は見つかりませんでした。ラベルは付かない見込みです。</p></div>
+      <div class="g-row"><p style="color:var(--sub); font-size:12.5px;">※ 判定はファイルに埋め込まれた記録をもとにした目安です。スクショやチャット経由で記録が消えたファイルは検出できません。また、Instagram側の最終的な判定とは異なる場合があります。</p></div>
+    </div>
 
     <p class="caveat" style="margin-top:26px;">判定はファイルに埋め込まれた記録（C2PA、IPTCのDigitalSourceTypeなど）をもとにしています。Instagram側の判定方法が変わった場合、結果と実際の表示が異なることがあります。</p>
   </main>
